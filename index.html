@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shopify-api-key" content="8cc9fb3ad68292ea08d532ecf16a9c1b">
+<script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
+<title>Diagnostic Tonton Jack</title>
+<style>
+:root{--bg:#f1f1f1;--card:#fff;--ink:#303030;--mut:#616161;--line:#e3e3e3;--rouge:#c8102e;--noir:#303030;--bleu:#005bd3;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"San Francisco","Segoe UI",Roboto,sans-serif;padding-bottom:90px}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.head h1{font-size:20px;margin:0;font-weight:700;flex:1}
+.tabs{display:flex;gap:4px;background:#e3e3e3;border-radius:10px;padding:3px;margin-bottom:16px;width:max-content;max-width:100%;overflow:auto}
+.tabs button{border:0;background:none;padding:7px 14px;border-radius:8px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 0 rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 4px}
+.aide{color:var(--mut);font-size:13px;margin:0 0 12px}
+label.f{display:block;margin:0 0 12px}
+label.f>span{display:block;font-size:13px;margin-bottom:4px;font-weight:550}
+label.f>small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #8a8a8a;border-radius:8px;padding:7px 10px;background:#fff;min-height:34px}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--bleu);outline-offset:-1px;border-color:transparent}
+.row{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.row>*{flex:1;min-width:150px}
+.chk{display:flex;gap:8px;align-items:center;margin:2px 0 12px;cursor:pointer}
+.chk input{width:16px;height:16px;margin:0}
+.btn{border:1px solid #c9c9c9;background:#fff;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;height:32px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.btn:hover{background:#f7f7f7}
+.btn.pri{background:var(--noir);color:#fff;border-color:var(--noir)}
+.btn.pri:disabled{opacity:.4;cursor:default}
+.btn.mini{height:28px;padding:4px 9px;font-size:13px}
+.btn.dang{color:#8e1f0b}
+.btn.dang.sur{background:#8e1f0b;color:#fff;border-color:#8e1f0b}
+.btn.plat{border:0;box-shadow:none;background:none;color:var(--bleu);padding:4px 6px}
+.ico{border:0;background:none;width:28px;height:28px;border-radius:6px;cursor:pointer;color:var(--mut);font-size:15px;flex:none}
+.ico:hover{background:#f1f1f1;color:var(--ink)}
+.q{padding:0;overflow:hidden}
+.q>.top{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
+.q>.top .num{width:28px;height:28px;border-radius:50%;background:var(--rouge);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.q>.top .t{flex:1;min-width:0}
+.q>.top .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q>.top .t small{color:var(--mut)}
+.q>.top .chev{transition:transform .2s;color:var(--mut)}
+.q.open>.top .chev{transform:rotate(90deg)}
+.q>.corps{display:none;border-top:1px solid var(--line);padding:16px}
+.q.open>.corps{display:block}
+.rep{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;background:#fafafa}
+.rep>.rh{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.rep>.rh .pastille{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:650;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep>.rb{padding:12px}
+.prods{margin-top:6px}
+.prods>h4{font-size:13px;margin:6px 0 8px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.prod .l1{display:flex;gap:10px;align-items:center}
+.vign{width:46px;height:46px;border-radius:8px;background:#f1f1f1 center/cover no-repeat;flex:none;border:1px solid var(--line)}
+.prod .nom{flex:1;min-width:0}
+.prod .nom b{display:block;font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.prod .nom small{color:var(--mut);font-size:12px}
+.prod .nom small.ko{color:#8e1f0b;font-weight:600}
+.prod .l2{margin-top:8px}
+.prod details{margin-top:6px}
+.prod summary{cursor:pointer;color:var(--bleu);font-size:13px;font-weight:600;list-style:none}
+.prod summary::-webkit-details-marker{display:none}
+.prod .opts{padding-top:10px}
+.cases{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cases label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer;background:#fff}
+.cases label:has(input:checked){background:#303030;color:#fff;border-color:#303030}
+.cases input{display:none}
+.cases .gq{width:100%;font-size:11.5px;color:var(--mut);margin-top:4px}
+.badge{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:#e3e3e3;color:#303030;font-weight:600;margin-left:6px;vertical-align:1px}
+.badge.r{background:#fde8e8;color:#8e1f0b}
+.alts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.alt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:3px 4px 3px 3px;background:#fff;font-size:12.5px;max-width:100%}
+.alt .vign{width:24px;height:24px;border-radius:5px}
+.alt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+/* Races */
+.outils{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.outils input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--mut);text-align:left;font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input[type=text]{min-width:150px}
+td input[type=number]{width:74px}
+td select{min-width:92px}
+.taille{font-size:12px;color:var(--mut);white-space:nowrap}
+.race-neuve td{background:#fff8e1}
+@media (max-width:700px){
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:8px;background:#fff}
+  td{border:0;padding:4px 0;display:flex;align-items:center;gap:8px}
+  td[data-l]::before{content:attr(data-l);width:110px;flex:none;font-size:12px;color:var(--mut)}
+  td input[type=text],td select{flex:1}
+}
+/* Barre du bas */
+.barre{position:fixed;left:0;right:0;bottom:0;background:#1a1a1a;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;z-index:5;transform:translateY(110%);transition:transform .2s}
+.barre.on{transform:none}
+.barre p{margin:0;flex:1;font-weight:600}
+.barre .btn{border-color:#555;background:#303030;color:#fff;box-shadow:none}
+.barre .btn.pri{background:#fff;color:#1a1a1a;border-color:#fff}
+.vide{text-align:center;color:var(--mut);padding:30px}
+.charge{display:grid;place-items:center;height:60vh;color:var(--mut)}
+.err{background:#fde8e8;color:#8e1f0b;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-weight:550}
+.ok{background:#e3f5e8;color:#0c5132}
+.intro{display:flex;gap:12px;align-items:flex-start}
+.intro .pt{font-size:22px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="charge">Chargement du diagnostic…</div></div>
+<div class="barre" id="barre"><p>Modifications non enregistrées</p><button class="btn" id="annuler">Annuler</button><button class="btn pri" id="enreg">Enregistrer</button></div>
+
+<script>
+(function(){
+var API = 'shopify:admin/api/2025-10/graphql.json';
+var SITE = 'https://tontonjack.fr/pages/diagnostic-chien';
+var DANS_SHOPIFY = !!window.shopify && /[?&](host|shop)=/.test(location.search);
+var D = null, ORIG = '', SHOP_ID = null, onglet = 'questions', ouvertes = {}, PRODS = {}, filtre = '', neuves = {};
+var app = document.getElementById('app'), barre = document.getElementById('barre');
+
+var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+var slug = function(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); };
+var toast = function(m, e){ if (window.shopify && shopify.toast) shopify.toast.show(m, {isError: !!e}); else alert(m); };
+var POILS = [['ras','Ras'],['long','Long'],['boucle','Bouclé'],['epais','Épais']];
+var TAILLES = [['','Toutes les tailles'],['mini','Tout petits (moins de 5 kg)'],['petits','Tout petits et petits (moins de 10 kg)'],['pas_mini','Tous sauf les tout petits (plus de 5 kg)'],['gros','Moyens et grands (plus de 10 kg)'],['petit','Petits seulement (5 à 10 kg)'],['moyen','Moyens seulement (10 à 25 kg)'],['grand','Grands seulement (plus de 25 kg)']];
+var tailleDe = function(kg){ kg = Number(kg)||0; return !kg ? '—' : kg < 5 ? 'tout petit' : kg <= 10 ? 'petit' : kg <= 25 ? 'moyen' : 'grand'; };
+var opts = function(liste, v){ return liste.map(function(o){ return '<option value="'+esc(o[0])+'"'+(String(v||'')===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'; }).join(''); };
+
+function gql(query, variables){
+  return fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({query: query, variables: variables || {}})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (j.errors && j.errors.length) throw new Error(j.errors.map(function(e){return e.message;}).join(' · ')); return j.data; });
+}
+
+/* ---------- Chargement ---------- */
+function charger(){
+  var p = DANS_SHOPIFY
+    ? gql('{ shop { id metafield(namespace:"tj_diag", key:"config"){ value } } }').then(function(d){
+        SHOP_ID = d.shop.id;
+        if (d.shop.metafield && d.shop.metafield.value) return JSON.parse(d.shop.metafield.value);
+        return fetch('seed.json?' + Date.now()).then(function(r){ return r.json(); });
+      })
+    : fetch('seed.json?' + Date.now()).then(function(r){ return r.json(); });
+  p.then(function(data){
+    D = normaliser(data); ORIG = JSON.stringify(D);
+    if (!DANS_SHOPIFY) app.insertAdjacentHTML('beforebegin', '');
+    rendre(); return infosProduits();
+  }).catch(function(e){
+    app.innerHTML = '<div class="err">Impossible de charger le diagnostic : ' + esc(e.message || e) + '</div>';
+  });
+}
+function normaliser(d){
+  d = d || {}; d.v = 1;
+  d.reglages = d.reglages || {}; d.reglages.poils = d.reglages.poils || {}; d.reglages.bonus = d.reglages.bonus || {};
+  d.races = d.races || []; d.questions = d.questions || [];
+  d.questions.forEach(function(q){ q.reponses = q.reponses || []; q.reponses.forEach(function(r){ r.produits = r.produits || []; r.produits.forEach(function(p){ p.alt = p.alt || []; }); }); });
+  return d;
+}
+function tousHandles(){
+  var h = {};
+  D.questions.forEach(function(q){ q.reponses.forEach(function(r){ r.produits.forEach(function(p){ if (p.h) h[p.h]=1; p.alt.forEach(function(a){ h[a]=1; }); }); }); });
+  if (D.reglages.bonus.h) h[D.reglages.bonus.h] = 1;
+  return Object.keys(h).filter(function(x){ return !PRODS[x]; });
+}
+function infosProduits(){
+  var hs = tousHandles(); if (!hs.length) return;
+  if (!DANS_SHOPIFY){
+    return Promise.all(hs.map(function(h){ return fetch('https://tontonjack.fr/products/'+h+'.js').then(function(r){ return r.ok ? r.json() : null; }).then(function(p){ PRODS[h] = p ? {titre:p.title, img:p.featured_image ? (p.featured_image.indexOf('//')===0?'https:':'')+p.featured_image+'&width=120' : '', stock:p.available} : {absent:true}; }).catch(function(){ PRODS[h] = {absent:true}; }); })).then(rendre);
+  }
+  var lots = []; for (var i=0;i<hs.length;i+=40) lots.push(hs.slice(i,i+40));
+  return Promise.all(lots.map(function(lot){
+    var q = '{' + lot.map(function(h,k){ return 'p'+k+': productByIdentifier(identifier:{handle:'+JSON.stringify(h)+'}){ id title status totalInventory tracksInventory featuredMedia { preview { image { url(transform:{maxWidth:120}) } } } }'; }).join(' ') + '}';
+    return gql(q).then(function(d){ lot.forEach(function(h,k){ var p = d['p'+k]; PRODS[h] = p ? {id:p.id, titre:p.title, img: p.featuredMedia && p.featuredMedia.preview && p.featuredMedia.preview.image ? p.featuredMedia.preview.image.url : '', stock: !p.tracksInventory || p.totalInventory > 0, statut:p.status} : {absent:true}; }); });
+  })).then(rendre).catch(function(){});
+}
+
+/* ---------- Modifications ---------- */
+function change(){ barre.classList.toggle('on', JSON.stringify(D) !== ORIG); }
+function get(path){ return path.split('.').reduce(function(o,k){ return o == null ? o : o[k]; }, D); }
+function set(path, v){ var ks = path.split('.'), last = ks.pop(), o = get(ks.join('.')) ; if (!ks.length) o = D; o[last] = v; }
+app.addEventListener('input', function(e){
+  var el = e.target, k = el.dataset.k; if (!k) return;
+  var v = el.type === 'checkbox' ? el.checked : (el.type === 'number' || el.dataset.num) ? (el.value === '' ? 0 : Number(el.value)) : el.value;
+  set(k, v);
+  if (el.dataset.maj) majTexte(el);
+  change();
+});
+app.addEventListener('change', function(e){
+  var el = e.target;
+  if (el.dataset.cas){ /* cases « seulement si » / « pas si » */
+    var k = el.dataset.cas, box = el.closest('.cases'), v = [];
+    box.querySelectorAll('input:checked').forEach(function(c){ v.push(c.value); });
+    set(k, v.join(', ')); change(); return;
+  }
+  if (el.dataset.k && el.tagName === 'SELECT') { set(el.dataset.k, el.dataset.num ? Number(el.value) : el.value); change(); if (el.dataset.re) rendre(); }
+});
+function majTexte(el){
+  if (el.dataset.maj === 'kg'){ var t = el.closest('tr').querySelector('.taille'); if (t) t.textContent = tailleDe(el.value); }
+  if (el.dataset.maj === 'qtitre'){ var b = el.closest('.q').querySelector('.top .t b'); if (b) b.textContent = el.value || 'Question sans titre'; }
+  if (el.dataset.maj === 'rlabel'){ var p = el.closest('.rep').querySelector('.pastille'); if (p) p.textContent = el.value || 'Réponse sans texte'; }
+}
+
+/* Supprimer en deux temps (pas de fenêtre « êtes-vous sûr ») */
+function confirmer(btn, faire){
+  if (btn.classList.contains('sur')) { faire(); return; }
+  btn.classList.add('sur'); var t = btn.innerHTML; btn.innerHTML = 'Confirmer ?';
+  setTimeout(function(){ if (btn.isConnected){ btn.classList.remove('sur'); btn.innerHTML = t; } }, 3000);
+}
+function bouger(liste, i, d){ var j = i + d; if (j < 0 || j >= liste.length) return; var x = liste[i]; liste[i] = liste[j]; liste[j] = x; }
+
+function choisirProduits(multiple, deja){
+  if (!window.shopify || !shopify.resourcePicker) { var h = prompt('Handle du produit (fin de son adresse sur le site) :'); return Promise.resolve(h ? [{handle:h.trim(), title:h.trim()}] : null); }
+  var sel = (deja||[]).map(function(h){ return PRODS[h] && PRODS[h].id ? {id:PRODS[h].id} : null; }).filter(Boolean);
+  return shopify.resourcePicker({type:'product', action:'select', multiple: multiple, selectionIds: sel, filter:{variants:false, draft:false, archived:false}}).then(function(r){
+    if (!r) return null;
+    r.forEach(function(p){ PRODS[p.handle] = {id:p.id, titre:p.title, img: p.images && p.images[0] ? (p.images[0].originalSrc || p.images[0].url || '') : '', stock: true, statut: p.status}; });
+    return r;
+  });
+}
+
+app.addEventListener('click', function(e){
+  var b = e.target.closest('[data-a]'); if (!b) return;
+  var a = b.dataset.a, qi = +b.dataset.q, ri = +b.dataset.r, pi = +b.dataset.p, Q = D.questions[qi], R = Q && Q.reponses[ri];
+  switch (a){
+    case 'onglet': onglet = b.dataset.o; rendre(); window.scrollTo(0,0); return;
+    case 'ouvrir': ouvertes[qi] = !ouvertes[qi]; b.closest('.q').classList.toggle('open', !!ouvertes[qi]); return;
+    case 'q-haut': e.stopPropagation(); bouger(D.questions, qi, -1); permuter(qi, qi-1); break;
+    case 'q-bas': e.stopPropagation(); bouger(D.questions, qi, 1); permuter(qi, qi+1); break;
+    case 'q-suppr': e.stopPropagation(); return confirmer(b, function(){ D.questions.splice(qi,1); ouvertes = {}; rendre(); change(); });
+    case 'q-ajout':
+      D.questions.push({id:'q' + Date.now().toString(36), nom:'', titre:'Nouvelle question', aide:'', max:1, profil:false, etiquette:'question', reponses:[{label:'Première réponse',sous:'',conseil:'',budget:0,produits:[]},{label:'Deuxième réponse',sous:'',conseil:'',budget:0,produits:[]}]});
+      ouvertes = {}; ouvertes[D.questions.length-1] = true; break;
+    case 'r-haut': bouger(Q.reponses, ri, -1); break;
+    case 'r-bas': bouger(Q.reponses, ri, 1); break;
+    case 'r-suppr': return confirmer(b, function(){ Q.reponses.splice(ri,1); rendre(); change(); });
+    case 'r-ajout': Q.reponses.push({label:'Nouvelle réponse',sous:'',conseil:'',budget:0,produits:[]}); break;
+    case 'p-ajout':
+      choisirProduits(true).then(function(r){ if (!r || !r.length) return;
+        r.forEach(function(p){ R.produits.push({h:p.handle, why:'Le produit que je conseille', alt:[], taille:'', poil:'', si:'', sauf:'', tailles:''}); });
+        rendre(); change(); }); return;
+    case 'p-changer':
+      choisirProduits(false).then(function(r){ if (!r || !r.length) return; R.produits[pi].h = r[0].handle; rendre(); change(); }); return;
+    case 'p-alt':
+      choisirProduits(3, R.produits[pi].alt).then(function(r){ if (!r) return; R.produits[pi].alt = r.slice(0,3).map(function(p){ return p.handle; }); rendre(); change(); }); return;
+    case 'p-alt-suppr': R.produits[pi].alt.splice(+b.dataset.i, 1); break;
+    case 'p-haut': bouger(R.produits, pi, -1); break;
+    case 'p-bas': bouger(R.produits, pi, 1); break;
+    case 'p-suppr': return confirmer(b, function(){ R.produits.splice(pi,1); rendre(); change(); });
+    case 'race-ajout':
+      D.races.unshift({n:'', kg:10, p:'ras', h:'', pop:false}); neuves = {0:true}; filtre = ''; rendre(); change();
+      var inp = app.querySelector('tbody input[type=text]'); if (inp) inp.focus(); return;
+    case 'race-suppr': return confirmer(b, function(){ D.races.splice(+b.dataset.i,1); rendre(); change(); });
+    case 'bonus':
+      choisirProduits(false, D.reglages.bonus.h ? [D.reglages.bonus.h] : []).then(function(r){ if (!r || !r.length) return; D.reglages.bonus.h = r[0].handle; rendre(); change(); }); return;
+    case 'bonus-suppr': D.reglages.bonus.h = ''; break;
+    case 'site': window.open(SITE, '_blank'); return;
+    default: return;
+  }
+  rendre(); change();
+});
+function permuter(a, b){ var x = ouvertes[a]; ouvertes[a] = ouvertes[b]; ouvertes[b] = x; }
+app.addEventListener('input', function(e){ if (e.target.id === 'filtre'){ filtre = e.target.value; rendreRaces(true); } });
+
+/* ---------- Affichage ---------- */
+function rendre(){
+  if (!D) return;
+  var y = window.scrollY, dk = {};
+  app.querySelectorAll('details[data-dk]').forEach(function(x){ if (x.open) dk[x.dataset.dk] = 1; });
+  app.innerHTML =
+    '<div class="head"><h1>Diagnostic de votre chien</h1><button class="btn" data-a="site">Voir sur le site ↗</button></div>' +
+    (DANS_SHOPIFY ? '' : '<div class="err">Aperçu hors de Shopify : rien ne sera enregistré.</div>') +
+    '<div class="tabs">' + [['questions','Questions et produits'],['races','Races (' + D.races.length + ')'],['reglages','Réglages']].map(function(t){ return '<button data-a="onglet" data-o="'+t[0]+'" class="'+(onglet===t[0]?'on':'')+'">'+t[1]+'</button>'; }).join('') + '</div>' +
+    '<div id="vue"></div>';
+  if (onglet === 'questions') rendreQuestions(); else if (onglet === 'races') rendreRaces(); else rendreReglages();
+  app.querySelectorAll('details[data-dk]').forEach(function(x){ if (dk[x.dataset.dk]) x.open = true; });
+  window.scrollTo(0, y);
+}
+function infoProd(h){
+  var p = PRODS[h];
+  if (!p) return {titre: h, img:'', note:'<small>chargement…</small>'};
+  if (p.absent) return {titre: h, img:'', note:'<small class="ko">Produit introuvable (supprimé ?)</small>'};
+  var note = p.statut && p.statut !== 'ACTIVE' ? '<small class="ko">Pas en ligne</small>' : p.stock === false ? '<small class="ko">Épuisé : le produit de rechange sera proposé</small>' : '<small>En ligne</small>';
+  return {titre:p.titre, img:p.img, note:note};
+}
+function rendreQuestions(){
+  var v = document.getElementById('vue');
+  var h = '<div class="card intro"><div class="pt">🐾</div><div><h2>Les questions, dans l\'ordre du diagnostic</h2><p class="aide" style="margin:0">Avant elles, le client donne le prénom et la race de son chien. Pour chaque réponse, choisissez les produits proposés quand on la choisit. Le lot est ensuite composé tout seul selon la taille, le poil et le budget.</p></div></div>';
+  D.questions.forEach(function(q, qi){
+    var np = q.reponses.reduce(function(s,r){ return s + r.produits.length; }, 0);
+    h += '<div class="card q' + (ouvertes[qi] ? ' open' : '') + '">' +
+      '<div class="top" data-a="ouvrir" data-q="'+qi+'"><div class="num">'+(qi+1)+'</div><div class="t"><b>'+esc(q.titre || 'Question sans titre')+'</b><small>'+q.reponses.length+' réponse'+(q.reponses.length>1?'s':'')+' · '+np+' produit'+(np>1?'s':'')+(q.max>1?' · plusieurs choix possibles':'')+'</small></div>' +
+      '<button class="ico" data-a="q-haut" data-q="'+qi+'" title="Monter">↑</button><button class="ico" data-a="q-bas" data-q="'+qi+'" title="Descendre">↓</button><span class="chev">›</span></div>' +
+      '<div class="corps">' +
+        '<label class="f"><span>La question</span><input type="text" data-k="questions.'+qi+'.titre" data-maj="qtitre" value="'+esc(q.titre)+'"><small>{nom} = le prénom du chien (ou « votre chien »).</small></label>' +
+        '<label class="f"><span>Petite phrase sous la question</span><input type="text" data-k="questions.'+qi+'.aide" value="'+esc(q.aide)+'"></label>' +
+        '<div class="row"><label class="f"><span>Réponses possibles</span><select data-k="questions.'+qi+'.max" data-num="1">' + [1,2,3,4,5,6].map(function(n){ return '<option value="'+n+'"'+(+q.max===n?' selected':'')+'>'+(n===1?'Une seule (passe tout seul à la suite)':'Jusqu\'à '+n)+'</option>'; }).join('') + '</select></label>' +
+        '<label class="f"><span>Étiquette des clients</span><input type="text" data-k="questions.'+qi+'.etiquette" value="'+esc(q.etiquette)+'"><small>Dans Clients, ex. « '+esc(slug(q.etiquette)||'question')+':'+esc(slug((q.reponses[0]||{}).label)||'reponse')+' ».</small></label></div>' +
+        '<label class="chk"><input type="checkbox" data-k="questions.'+qi+'.profil"'+(q.profil?' checked':'')+'> Afficher la réponse dans le profil du chien, sur le résultat</label>' +
+        '<h2 style="margin:18px 0 10px">Réponses</h2>' +
+        q.reponses.map(function(r, ri){ return rendreReponse(q, qi, r, ri); }).join('') +
+        '<div class="row" style="justify-content:space-between;align-items:center"><button class="btn" data-a="r-ajout" data-q="'+qi+'" style="flex:none">+ Ajouter une réponse</button>' +
+        '<button class="btn dang" data-a="q-suppr" data-q="'+qi+'" style="flex:none">Supprimer la question</button></div>' +
+      '</div></div>';
+  });
+  h += '<button class="btn" data-a="q-ajout">+ Ajouter une question</button>';
+  v.innerHTML = h;
+}
+function rendreReponse(q, qi, r, ri){
+  var base = 'questions.'+qi+'.reponses.'+ri;
+  var estBudget = r.budget > 0 || slug(q.etiquette).indexOf('budget') > -1;
+  return '<div class="rep"><div class="rh"><span class="pastille">'+esc(r.label || 'Réponse sans texte')+'</span>' +
+    '<button class="ico" data-a="r-haut" data-q="'+qi+'" data-r="'+ri+'" title="Monter">↑</button><button class="ico" data-a="r-bas" data-q="'+qi+'" data-r="'+ri+'" title="Descendre">↓</button>' +
+    '<button class="btn mini dang" data-a="r-suppr" data-q="'+qi+'" data-r="'+ri+'">Supprimer</button></div><div class="rb">' +
+    '<div class="row"><label class="f"><span>Réponse</span><input type="text" data-k="'+base+'.label" data-maj="rlabel" value="'+esc(r.label)+'"></label>' +
+    '<label class="f"><span>Petite phrase dessous</span><input type="text" data-k="'+base+'.sous" value="'+esc(r.sous)+'"></label></div>' +
+    '<label class="f"><span>Mon conseil de toiletteur si on la choisit</span><textarea data-k="'+base+'.conseil" placeholder="Facultatif">'+esc(r.conseil)+'</textarea><small>**mot** = en gras · {nom} = le prénom du chien.</small></label>' +
+    (estBudget ? '<label class="f" style="max-width:220px"><span>Budget du lot (€)</span><input type="number" min="0" step="5" data-k="'+base+'.budget" value="'+(r.budget||'')+'"><small>Le lot reste sous ce montant, 6 produits au plus.</small></label>' : '') +
+    '<div class="prods"><h4>Produits proposés quand on choisit « '+esc(r.label)+' »</h4>' +
+    (r.produits.length ? r.produits.map(function(p, pi){ return rendreProduit(qi, ri, p, pi); }).join('') : '<p class="aide">Aucun produit : cette réponse sert seulement au profil, au conseil ou aux autres règles.</p>') +
+    '<button class="btn mini" data-a="p-ajout" data-q="'+qi+'" data-r="'+ri+'">+ Ajouter des produits</button></div>' +
+  '</div></div>';
+}
+function casesReponses(qi, path, valeur){
+  var choisis = String(valeur||'').split(',').map(function(x){ return slug(x); }).filter(Boolean);
+  var h = '<div class="cases">';
+  D.questions.forEach(function(q, k){
+    if (k === qi || !q.reponses.length) return;
+    h += '<div class="gq">'+esc(q.titre.split('{nom}').join('…'))+'</div>';
+    q.reponses.forEach(function(r){ var on = choisis.indexOf(slug(r.label)) > -1;
+      h += '<label><input type="checkbox" data-cas="'+path+'" value="'+esc(r.label)+'"'+(on?' checked':'')+'>'+esc(r.label)+'</label>'; });
+  });
+  return h + '</div>';
+}
+function rendreProduit(qi, ri, p, pi){
+  var base = 'questions.'+qi+'.reponses.'+ri+'.produits.'+pi, inf = infoProd(p.h), d = 'data-q="'+qi+'" data-r="'+ri+'" data-p="'+pi+'"';
+  var regles = [];
+  if (p.taille) regles.push((TAILLES.find(function(t){ return t[0]===p.taille; })||['',p.taille])[1].replace(/ \(.*/, ''));
+  if (p.poil) regles.push('poil ' + (POILS.find(function(t){ return t[0]===p.poil; })||['',p.poil])[1].toLowerCase());
+  if (p.si) regles.push('si « ' + p.si + ' »');
+  if (p.sauf) regles.push('pas si « ' + p.sauf + ' »');
+  return '<div class="prod"><div class="l1"><div class="vign" style="background-image:url(\''+esc(inf.img)+'\')"></div>' +
+    '<div class="nom"><b>'+esc(inf.titre)+'</b>'+inf.note+(regles.length?'<span class="badge">'+esc(regles.join(' · '))+'</span>':'')+'</div>' +
+    '<button class="ico" data-a="p-haut" '+d+' title="Monter">↑</button><button class="ico" data-a="p-bas" '+d+' title="Descendre">↓</button></div>' +
+    '<div class="l2"><label class="f" style="margin:0"><span>Pourquoi (en rouge au-dessus du nom)</span><input type="text" data-k="'+base+'.why" value="'+esc(p.why)+'"></label></div>' +
+    '<details data-dk="'+base+'"><summary>Options : pour quels chiens, taille, rechange ›</summary><div class="opts">' +
+      '<div class="row"><label class="f"><span>Seulement pour la taille</span><select data-k="'+base+'.taille" data-re="1">'+opts(TAILLES, p.taille)+'</select></label>' +
+      '<label class="f"><span>Seulement pour le poil</span><select data-k="'+base+'.poil" data-re="1">'+opts([['','Tous les poils']].concat(POILS), p.poil)+'</select></label></div>' +
+      '<label class="f"><span>Seulement si le client a aussi répondu…</span>'+casesReponses(qi, base+'.si', p.si)+'<small>Rien de coché = toujours.</small></label>' +
+      '<label class="f"><span>Jamais si le client a répondu…</span>'+casesReponses(qi, base+'.sauf', p.sauf)+'</label>' +
+      '<label class="f"><span>Taille à mettre dans le panier</span><input type="text" data-k="'+base+'.tailles" value="'+esc(p.tailles)+'" placeholder="ex. mini:T1, petit:T2, moyen:T3, grand:T4"><small>Le début du nom de l\'option. Vide = la taille de harnais de la race, sinon la 1re taille en stock.</small></label>' +
+      '<label class="f" style="margin-bottom:6px"><span>S\'il est épuisé, proposer à la place (3 au plus)</span></label><div class="alts">' +
+        p.alt.map(function(h, i){ var a = infoProd(h); return '<span class="alt"><span class="vign" style="background-image:url(\''+esc(a.img)+'\')"></span><span>'+esc(a.titre)+'</span><button class="ico" data-a="p-alt-suppr" '+d+' data-i="'+i+'" title="Retirer">×</button></span>'; }).join('') +
+        '<button class="btn mini" data-a="p-alt" '+d+'>'+(p.alt.length?'Changer':'Choisir')+'</button></div>' +
+      '<div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn mini" data-a="p-changer" '+d+' style="flex:none">Remplacer le produit</button><button class="btn mini dang" data-a="p-suppr" '+d+' style="flex:none">Retirer ce produit</button></div>' +
+    '</div></details></div>';
+}
+function rendreRaces(seulementListe){
+  var v = document.getElementById('vue');
+  var f = slug(filtre);
+  var lignes = D.races.map(function(r, i){ return [r, i]; }).filter(function(x){ return !f || slug(x[0].n).indexOf(f) > -1 || neuves[x[1]]; });
+  var corps = lignes.map(function(x){ var r = x[0], i = x[1], b = 'races.'+i;
+    return '<tr class="'+(neuves[i]?'race-neuve':'')+'"><td data-l="Race"><input type="text" data-k="'+b+'.n" value="'+esc(r.n)+'" placeholder="Nom de la race"></td>' +
+      '<td data-l="Poids adulte"><input type="number" min="1" max="100" data-k="'+b+'.kg" data-maj="kg" value="'+(r.kg||'')+'"> kg <span class="taille">'+tailleDe(r.kg)+'</span></td>' +
+      '<td data-l="Poil"><select data-k="'+b+'.p">'+opts(POILS, r.p)+'</select></td>' +
+      '<td data-l="Harnais"><select data-k="'+b+'.h">'+opts([['','Selon le poids'],['T1','T1'],['T2','T2'],['T3','T3'],['T4','T4'],['T5','T5']], r.h)+'</select></td>' +
+      '<td data-l="Proposée d\'office"><label class="chk" style="margin:0"><input type="checkbox" data-k="'+b+'.pop"'+(r.pop?' checked':'')+'> <span>Sans chercher</span></label></td>' +
+      '<td><button class="btn mini dang" data-a="race-suppr" data-i="'+i+'">Supprimer</button></td></tr>';
+  }).join('');
+  if (seulementListe){ var tb = v.querySelector('tbody'); if (tb){ tb.innerHTML = corps || '<tr><td colspan="6" class="vide">Aucune race ne correspond.</td></tr>'; return; } }
+  var nbPop = D.races.filter(function(r){ return r.pop; }).length;
+  v.innerHTML = '<div class="card"><h2>Les races proposées</h2><p class="aide">Le poids adulte donne la taille du chien (moins de 5 kg tout petit, 5 à 10 petit, 11 à 25 moyen, plus de 25 grand), donc les produits et les tailles proposés. « Sans chercher » : la race s\'affiche tout de suite, sans taper son nom ('+nbPop+' aujourd\'hui). « Croisé ou autre » est toujours proposé.</p>' +
+    '<div class="outils"><input type="text" id="filtre" placeholder="Chercher une race…" value="'+esc(filtre)+'"><button class="btn pri" data-a="race-ajout">+ Ajouter une race</button></div>' +
+    '<table><thead><tr><th>Race</th><th>Poids adulte</th><th>Poil</th><th>Harnais Red Dingo</th><th>Proposée d\'office</th><th></th></tr></thead><tbody>' + (corps || '<tr><td colspan="6" class="vide">Aucune race ne correspond.</td></tr>') + '</tbody></table></div>';
+}
+function rendreReglages(){
+  var v = document.getElementById('vue'), g = D.reglages, b = g.bonus, inf = b.h ? infoProd(b.h) : null;
+  v.innerHTML =
+    '<div class="card"><h2>Livraison et code promo</h2><p class="aide">Affichés sur le résultat du diagnostic.</p>' +
+      '<div class="row"><label class="f"><span>Livraison offerte dès (€)</span><input type="number" min="0" data-k="reglages.seuil" value="'+(g.seuil||'')+'"></label>' +
+      '<label class="f"><span>Code promo appliqué au panier</span><input type="text" data-k="reglages.code" value="'+esc(g.code)+'" placeholder="Vide = pas de code"></label></div>' +
+      '<label class="f"><span>Phrase du code promo</span><input type="text" data-k="reglages.code_texte" value="'+esc(g.code_texte)+'"><small>**mot** = en gras.</small></label></div>' +
+    '<div class="card"><h2>Conseil selon le poil</h2><p class="aide">Toujours affiché en premier dans les conseils, selon la race choisie.</p>' +
+      POILS.map(function(p){ return '<label class="f"><span>Poil '+p[1].toLowerCase()+'</span><textarea data-k="reglages.poils.'+p[0]+'">'+esc(g.poils[p[0]])+'</textarea></label>'; }).join('') + '</div>' +
+    '<div class="card"><h2>Produit bonus</h2><p class="aide">Ajouté à tous les lots (ex. le calendrier de l\'Avent).</p>' +
+      (inf ? '<div class="prod"><div class="l1"><div class="vign" style="background-image:url(\''+esc(inf.img)+'\')"></div><div class="nom"><b>'+esc(inf.titre)+'</b>'+inf.note+'</div><button class="btn mini" data-a="bonus">Changer</button><button class="btn mini dang" data-a="bonus-suppr">Retirer</button></div></div>' : '<button class="btn" data-a="bonus">Choisir un produit</button>') +
+      '<label class="f" style="margin-top:12px"><span>Pourquoi (en rouge)</span><input type="text" data-k="reglages.bonus.why" value="'+esc(b.why)+'"></label>' +
+      '<label class="chk"><input type="checkbox" data-k="reglages.bonus.noel"'+(b.noel?' checked':'')+'> Seulement en novembre et décembre</label></div>';
+}
+
+/* ---------- Enregistrer ---------- */
+function verifier(){
+  var pb = [];
+  D.races = D.races.filter(function(r){ return String(r.n||'').trim(); });
+  D.races.forEach(function(r){ r.n = r.n.trim(); if (!(r.kg > 0)) pb.push('Le poids de « '+r.n+' » manque.'); });
+  D.questions.forEach(function(q, k){ q.max = Number(q.max)||1;
+    if (!String(q.titre||'').trim()) pb.push('La question '+(k+1)+' n\'a pas de texte.');
+    if (!q.reponses.filter(function(r){ return slug(r.label); }).length) pb.push('La question '+(k+1)+' n\'a aucune réponse.');
+  });
+  return pb;
+}
+document.getElementById('enreg').addEventListener('click', function(){
+  var btn = this; neuves = {};
+  var pb = verifier(); if (pb.length){ toast(pb[0], true); rendre(); return; }
+  if (!DANS_SHOPIFY){ toast('Aperçu : ouvrez l\'app dans Shopify pour enregistrer.', true); return; }
+  var val = JSON.stringify(D);
+  btn.disabled = true; btn.textContent = 'Enregistrement…';
+  gql('mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors{ field message } } }', {m:[{ownerId:SHOP_ID, namespace:'tj_diag', key:'config', type:'json', value: val}]})
+    .then(function(d){ var er = d.metafieldsSet.userErrors; if (er.length) throw new Error(er[0].message);
+      ORIG = val; change(); rendre(); toast('Enregistré : c\'est en ligne sur le site'); })
+    .catch(function(e){ toast('Pas enregistré : ' + (e.message||e), true); })
+    .then(function(){ btn.disabled = false; btn.textContent = 'Enregistrer'; });
+});
+document.getElementById('annuler').addEventListener('click', function(){ D = JSON.parse(ORIG); neuves = {}; change(); rendre(); });
+window.addEventListener('beforeunload', function(e){ if (D && JSON.stringify(D) !== ORIG){ e.preventDefault(); e.returnValue = ''; } });
+
+charger();
+})();
+</script>
+</body>
+</html>
