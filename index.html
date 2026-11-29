@@ -173,10 +173,10 @@ function infosProduits(){
   if (!DANS_SHOPIFY){
     return Promise.all(hs.map(function(h){ return fetch('https://tontonjack.fr/products/'+h+'.js').then(function(r){ return r.ok ? r.json() : null; }).then(function(p){ PRODS[h] = p ? {titre:p.title, img:p.featured_image ? (p.featured_image.indexOf('//')===0?'https:':'')+p.featured_image+'&width=120' : '', stock:p.available} : {absent:true}; }).catch(function(){ PRODS[h] = {absent:true}; }); })).then(rendre);
   }
-  var lots = []; for (var i=0;i<hs.length;i+=40) lots.push(hs.slice(i,i+40));
+  var lots = []; for (var i=0;i<hs.length;i+=12) lots.push(hs.slice(i,i+12));
   return Promise.all(lots.map(function(lot){
-    var q = '{' + lot.map(function(h,k){ return 'p'+k+': productByIdentifier(identifier:{handle:'+JSON.stringify(h)+'}){ id title status totalInventory tracksInventory featuredMedia { preview { image { url(transform:{maxWidth:120}) } } } }'; }).join(' ') + '}';
-    return gql(q).then(function(d){ lot.forEach(function(h,k){ var p = d['p'+k]; PRODS[h] = p ? {id:p.id, titre:p.title, img: p.featuredMedia && p.featuredMedia.preview && p.featuredMedia.preview.image ? p.featuredMedia.preview.image.url : '', stock: !p.tracksInventory || p.totalInventory > 0, statut:p.status} : {absent:true}; }); });
+    var q = '{' + lot.map(function(h,k){ return 'p'+k+': productByIdentifier(identifier:{handle:'+JSON.stringify(h)+'}){ id title status variants(first:25){ nodes { availableForSale } } featuredMedia { preview { image { url(transform:{maxWidth:120}) } } } }'; }).join(' ') + '}';
+    return gql(q).then(function(d){ lot.forEach(function(h,k){ var p = d['p'+k]; PRODS[h] = p ? {id:p.id, titre:p.title, img: p.featuredMedia && p.featuredMedia.preview && p.featuredMedia.preview.image ? p.featuredMedia.preview.image.url : '', stock: p.variants.nodes.some(function(v){ return v.availableForSale; }), statut:p.status} : {absent:true}; }); });
   })).then(rendre).catch(function(){});
 }
 
