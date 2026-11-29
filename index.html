@@ -121,7 +121,7 @@ td select{min-width:92px}
 var API = 'shopify:admin/api/2025-10/graphql.json';
 var SITE = 'https://tontonjack.fr/pages/diagnostic-chien';
 var DANS_SHOPIFY = !!window.shopify && /[?&](host|shop)=/.test(location.search);
-var D = null, ORIG = '', SHOP_ID = null, onglet = 'questions', ouvertes = {}, PRODS = {}, filtre = '', neuves = {};
+var PREMIERE = false, D = null, ORIG = '', SHOP_ID = null, onglet = 'questions', ouvertes = {}, PRODS = {}, filtre = '', neuves = {};
 var app = document.getElementById('app'), barre = document.getElementById('barre');
 
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
@@ -144,13 +144,15 @@ function charger(){
     ? gql('{ shop { id metafield(namespace:"tj_diag", key:"config"){ value } } }').then(function(d){
         SHOP_ID = d.shop.id;
         if (d.shop.metafield && d.shop.metafield.value) return JSON.parse(d.shop.metafield.value);
+        PREMIERE = true;
         return fetch('seed.json?' + Date.now()).then(function(r){ return r.json(); });
       })
     : fetch('seed.json?' + Date.now()).then(function(r){ return r.json(); });
   p.then(function(data){
-    D = normaliser(data); ORIG = JSON.stringify(D);
+    D = normaliser(data); ORIG = PREMIERE ? '' : JSON.stringify(D);
+    if (PREMIERE) barre.querySelector('p').textContent = 'Pas encore enregistré dans la boutique';
     if (!DANS_SHOPIFY) app.insertAdjacentHTML('beforebegin', '');
-    rendre(); return infosProduits();
+    rendre(); change(); return infosProduits();
   }).catch(function(e){
     app.innerHTML = '<div class="err">Impossible de charger le diagnostic : ' + esc(e.message || e) + '</div>';
   });
@@ -412,11 +414,11 @@ document.getElementById('enreg').addEventListener('click', function(){
   btn.disabled = true; btn.textContent = 'Enregistrement…';
   gql('mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors{ field message } } }', {m:[{ownerId:SHOP_ID, namespace:'tj_diag', key:'config', type:'json', value: val}]})
     .then(function(d){ var er = d.metafieldsSet.userErrors; if (er.length) throw new Error(er[0].message);
-      ORIG = val; change(); rendre(); toast('Enregistré : c\'est en ligne sur le site'); })
+      ORIG = val; PREMIERE = false; barre.querySelector('p').textContent = 'Modifications non enregistrées'; change(); rendre(); toast('Enregistré : c\'est en ligne sur le site'); })
     .catch(function(e){ toast('Pas enregistré : ' + (e.message||e), true); })
     .then(function(){ btn.disabled = false; btn.textContent = 'Enregistrer'; });
 });
-document.getElementById('annuler').addEventListener('click', function(){ D = JSON.parse(ORIG); neuves = {}; change(); rendre(); });
+document.getElementById('annuler').addEventListener('click', function(){ if (!ORIG) return; D = JSON.parse(ORIG); neuves = {}; change(); rendre(); });
 window.addEventListener('beforeunload', function(e){ if (D && JSON.stringify(D) !== ORIG){ e.preventDefault(); e.returnValue = ''; } });
 
 charger();
